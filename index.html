@@ -3,103 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
 <title>ANUR VFX STUDIO</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#0b1220;
- color:white;
- font-family:Arial,sans-serif;
+margin:0;
+background:#080d18;
+color:white;
+font-family:Arial,sans-serif;
 }
 header{
- background:#142b49;
- padding:18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+padding:16px;
+background:linear-gradient(120deg,#10233d,#173e64);
+border-bottom:1px solid #2a405d;
 }
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:#42e0d0}
+.head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:#43e1d2}
+main{max-width:1100px;margin:auto;padding:18px 14px}
+.intro h1{font-size:30px}
+.intro p{color:#a8b7ca;line-height:1.5}
+.layout{
+display:grid;
+grid-template-columns:1.5fr 1fr;
+gap:15px;
+}
+.panel{
+background:#111c2d;
+border:1px solid #2a405d;
+border-radius:15px;
+padding:14px;
+}
+.preview{
+background:#02050a;
+border-radius:12px;
+overflow:hidden;
+}
+canvas{
+width:100%;
+height:auto;
+display:block;
+}
+.placeholder{
+text-align:center;
+padding:70px 10px;
+color:#a8b7ca;
+}
 button{
- background:#42a5ff;
- color:#061323;
- border:0;
- padding:11px 15px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
+background:#45a4ff;
+color:#061323;
+border:0;
+border-radius:9px;
+padding:11px 14px;
+font-weight:bold;
+margin:4px;
+cursor:pointer;
 }
-.hero{
- padding:25px 16px;
- text-align:center;
-}
-.hero h1{font-size:30px}
-.hero p{color:#a8b5c8}
+.alt{background:#263b56;color:white}
 input,select{
- padding:13px;
- border-radius:9px;
- border:1px solid #344963;
- background:#142338;
- color:white;
- width:100%;
- margin:6px 0;
+width:100%;
+padding:11px;
+margin:6px 0 12px;
+border-radius:8px;
+border:1px solid #344b68;
+background:#0b1524;
+color:white;
 }
-main{padding:15px;max-width:1000px;margin:auto}
-.categories{
- display:flex;
- gap:8px;
- overflow:auto;
- margin-bottom:20px;
+label{display:block;color:#c5d2e2;font-size:14px}
+h3{color:#43e1d2}
+.effectgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
 }
-.categories button{
- background:#203650;
- color:white;
- white-space:nowrap;
+.export{
+background:#159b83;
+color:white;
+width:100%;
+margin-top:12px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
- gap:14px;
-}
-.card{
- background:#17263a;
- border:1px solid #2c4563;
- border-radius:14px;
- padding:13px;
-}
-.icon{
- background:#203d5b;
- border-radius:12px;
- height:90px;
- display:grid;
- place-items:center;
- font-size:40px;
-}
-.card h3{font-size:17px}
-.card p{font-size:13px;color:#b4c1d2}
-.card a{
- display:block;
- background:#42a5ff;
- color:#061323;
- padding:10px;
- border-radius:8px;
- text-align:center;
- text-decoration:none;
- font-weight:bold;
-}
-#admin{
- display:none;
- background:#17263a;
- padding:16px;
- margin-top:25px;
- border-radius:12px;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#9aacc2;
+.small{font-size:12px;color:#a8b7ca}
+#status{color:#43e1d2;font-size:13px}
+footer{text-align:center;padding:25px;color:#8798ad}
+@media(max-width:700px){
+.layout{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -107,155 +99,508 @@ footer{
 <body>
 
 <header>
+<div class="head">
 <div class="logo">⚡ ANUR <span>VFX STUDIO</span></div>
-<button onclick="admin()">Admin</button>
+<span>VIDEO EDITOR</span>
+</div>
 </header>
-
-<section class="hero">
-<h1>Apps, Games & VFX Effects</h1>
-<p>Download your favourite apps, games and VFX resources.</p>
-<input id="search" placeholder="Search Apps, Games, VFX..." oninput="showItems()">
-</section>
 
 <main>
 
-<div class="categories">
-<button onclick="filter('All')">All</button>
-<button onclick="filter('Apps')">Apps</button>
-<button onclick="filter('Games')">Games</button>
-<button onclick="filter('VFX')">VFX Effects</button>
+<section class="intro">
+<h1>Apna Video Banao Cinematic ✨</h1>
+<p>Upload video, add VFX effects, music and text. Export your video.</p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+
+<h2>🎬 Video Preview</h2>
+
+<div class="preview">
+<div class="placeholder" id="placeholder">
+🎥<br>Upload Your Video
+</div>
+<canvas id="stage" width="1280" height="720" hidden></canvas>
 </div>
 
-<h2>🔥 Explore</h2>
-<div class="grid" id="items"></div>
+<label>Video Upload</label>
+<input type="file" id="videoFile" accept="video/*">
 
-<div id="admin">
-<h2>➕ Add New App</h2>
+<button id="playBtn" disabled>▶ Play</button>
+<button id="pauseBtn" class="alt" disabled>Ⅱ Pause</button>
+<button id="resetBtn" class="alt" disabled>↺ Reset</button>
 
-<input id="name" placeholder="App Name">
+<p class="small">Apna video upload karke editing shuru karein.</p>
 
-<select id="category">
-<option>Apps</option>
-<option>Games</option>
-<option>VFX</option>
-</select>
+</section>
 
-<input id="icon" placeholder="Emoji Icon">
-<input id="desc" placeholder="Description">
-<input id="link" placeholder="Download URL">
+<aside class="panel">
 
-<button onclick="addItem()">Add Item</button>
+<h2>🛠 Editing Tools</h2>
+
+<h3>🟢 Green Screen</h3>
+<button id="greenBtn" class="alt">Green Screen OFF</button>
+
+<label>Green Screen Strength</label>
+<input id="strength" type="range" min="40" max="180" value="90">
+
+<h3>✨ VFX Effects</h3>
+
+<div class="effectgrid">
+<button data-effect="none">No Effect</button>
+<button data-effect="fire">🔥 Fire</button>
+<button data-effect="lightning">⚡ Lightning</button>
+<button data-effect="smoke">💨 Smoke</button>
 </div>
 
+<h3>📝 Text Effects</h3>
+
+<label>Text Enter Karein</label>
+<input id="overlayText" placeholder="Your Text">
+
+<label>Text Size</label>
+<input id="textSize" type="range" min="24" max="100" value="54">
+
+<h3>🎵 Background Music</h3>
+
+<input type="file" id="audioFile" accept="audio/*">
+
+<label>Music Volume</label>
+<input id="volume" type="range" min="0" max="100" value="35">
+
+<h3>📤 Export Video</h3>
+
+<button class="export" id="exportBtn" disabled>
+Export Video
+</button>
+
+<p id="status"></p>
+
+<p class="small">
+Export format: WebM. Browser support ke hisaab se export kaam karega.
+</p>
+
+</aside>
+</div>
 </main>
 
 <footer>
 © 2026 ANUR VFX STUDIO
 </footer>
 
+<video id="sourceVideo" playsinline muted hidden></video>
+<audio id="music" loop></audio>
+
 <script>
 
-let data=[
-{
-name:"Alight Motion",
-category:"Apps",
-icon:"🎬",
-desc:"Video Editing App",
-link:"https://alightmotion.com/"
-},
-{
-name:"Blender",
-category:"Apps",
-icon:"🧊",
-desc:"3D Animation Software",
-link:"https://www.blender.org/download/"
-},
-{
-name:"Scratch",
-category:"Games",
-icon:"🎮",
-desc:"Creative Games",
-link:"https://scratch.mit.edu/"
-},
-{
-name:"VFX Tutorials",
-category:"VFX",
-icon:"✨",
-desc:"Learn Visual Effects",
-link:"https://www.youtube.com/"
-}
-];
+const video=document.getElementById("sourceVideo");
+const canvas=document.getElementById("stage");
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
 
-let selected="All";
+let videoURL=null;
+let audioURL=null;
+let green=false;
+let effect="none";
+let raf=0;
+let audioCtx=null;
+let musicSource=null;
+let musicGain=null;
+let streamDest=null;
 
-function filter(category){
-selected=category;
-showItems();
+const statusEl=document.getElementById("status");
+
+function say(text){
+statusEl.textContent=text;
 }
 
-function showItems(){
+function enableEditor(on){
+["playBtn","pauseBtn","resetBtn","exportBtn"].forEach(id=>{
+document.getElementById(id).disabled=!on;
+});
+}
 
-let search=document.getElementById("search").value.toLowerCase();
+document.getElementById("videoFile").onchange=e=>{
 
-let result=data.filter(item=>{
-return (selected==="All" || item.category===selected)
-&& item.name.toLowerCase().includes(search);
+const file=e.target.files[0];
+if(!file)return;
+
+if(videoURL)URL.revokeObjectURL(videoURL);
+
+videoURL=URL.createObjectURL(file);
+video.src=videoURL;
+video.load();
+
+video.onloadedmetadata=()=>{
+
+let ratio=video.videoWidth/video.videoHeight;
+let w=1280;
+let h=Math.round(w/ratio);
+
+if(h>720){
+h=720;
+w=Math.round(h*ratio);
+}
+
+canvas.width=w;
+canvas.height=h;
+
+document.getElementById("placeholder").hidden=true;
+canvas.hidden=false;
+
+enableEditor(true);
+drawFrame();
+
+say("Video Ready!");
+
+};
+};
+
+document.getElementById("playBtn").onclick=async()=>{
+try{
+await video.play();
+}catch(e){
+say("Video play nahi hua.");
+}
+};
+
+document.getElementById("pauseBtn").onclick=()=>{
+video.pause();
+};
+
+document.getElementById("resetBtn").onclick=()=>{
+video.pause();
+video.currentTime=0;
+drawFrame();
+};
+
+video.addEventListener("play",()=>{
+cancelAnimationFrame(raf);
+loop();
 });
 
-let html="";
-
-result.forEach(item=>{
-html+=`
-<div class="card">
-<div class="icon">${item.icon}</div>
-<h3>${item.name}</h3>
-<p>${item.desc}</p>
-<a href="${item.link}" target="_blank" rel="noopener">Open / Download</a>
-</div>
-`;
+video.addEventListener("pause",()=>{
+cancelAnimationFrame(raf);
+drawFrame();
 });
 
-document.getElementById("items").innerHTML=html;
+video.addEventListener("ended",()=>{
+cancelAnimationFrame(raf);
+drawFrame();
+});
+
+document.getElementById("greenBtn").onclick=()=>{
+green=!green;
+document.getElementById("greenBtn").textContent=
+"Green Screen "+(green?"ON":"OFF");
+drawFrame();
+};
+
+document.querySelectorAll("[data-effect]").forEach(btn=>{
+btn.onclick=()=>{
+effect=btn.dataset.effect;
+drawFrame();
+};
+});
+
+document.getElementById("overlayText").oninput=drawFrame;
+document.getElementById("textSize").oninput=drawFrame;
+document.getElementById("strength").oninput=drawFrame;
+
+document.getElementById("audioFile").onchange=e=>{
+
+const file=e.target.files[0];
+if(!file)return;
+
+if(audioURL)URL.revokeObjectURL(audioURL);
+
+audioURL=URL.createObjectURL(file);
+
+const music=document.getElementById("music");
+music.src=audioURL;
+music.load();
+
+say("Music Loaded!");
+
+};
+
+function loop(){
+
+drawFrame();
+
+if(!video.paused&&!video.ended){
+raf=requestAnimationFrame(loop);
+}
 
 }
 
-function admin(){
-let panel=document.getElementById("admin");
-panel.style.display=panel.style.display==="block"?"none":"block";
+function drawFrame(){
+
+if(!video.videoWidth)return;
+
+ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+if(green){
+
+const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+const d=img.data;
+const threshold=Number(document.getElementById("strength").value);
+
+for(let i=0;i<d.length;i+=4){
+
+const r=d[i];
+const g=d[i+1];
+const b=d[i+2];
+
+if(g>threshold && g>r*1.22 && g>b*1.18){
+d[i+3]=0;
 }
 
-function addItem(){
+}
 
-let name=document.getElementById("name").value.trim();
-let category=document.getElementById("category").value;
-let icon=document.getElementById("icon").value.trim()||"✨";
-let desc=document.getElementById("desc").value.trim();
-let link=document.getElementById("link").value.trim();
+ctx.putImageData(img,0,0);
 
-if(!name || !desc || !link){
-alert("Sabhi zaroori details bharein");
+}
+
+drawEffect();
+
+const txt=document.getElementById("overlayText").value.trim();
+
+if(txt){
+
+const size=Number(document.getElementById("textSize").value);
+
+ctx.save();
+ctx.font="bold "+size+"px Arial";
+ctx.textAlign="center";
+ctx.lineWidth=5;
+ctx.strokeStyle="black";
+ctx.fillStyle="white";
+
+ctx.strokeText(txt,canvas.width/2,canvas.height*.85);
+ctx.fillText(txt,canvas.width/2,canvas.height*.85);
+
+ctx.restore();
+
+}
+
+}
+
+function drawEffect(){
+
+const w=canvas.width;
+const h=canvas.height;
+const t=performance.now()/1000;
+
+ctx.save();
+
+if(effect==="fire"){
+
+for(let i=0;i<18;i++){
+
+let x=(i*83+t*65)%w;
+let y=h-(Math.abs(Math.sin(t*2+i))*h*.25)-20;
+
+ctx.globalAlpha=.3;
+ctx.fillStyle=i%2?"#ff6a00":"#ffd34e";
+
+ctx.beginPath();
+ctx.ellipse(x,y,20,42,0,0,Math.PI*2);
+ctx.fill();
+
+}
+
+}
+
+else if(effect==="lightning"){
+
+ctx.globalAlpha=.8;
+ctx.strokeStyle="#b9eaff";
+ctx.lineWidth=5;
+ctx.shadowColor="#48aaff";
+ctx.shadowBlur=25;
+
+ctx.beginPath();
+
+let x=w*.68;
+let y=0;
+
+ctx.moveTo(x,y);
+
+for(let i=0;i<7;i++){
+
+x+=Math.sin(t*8+i*4)*35;
+y+=h/7;
+ctx.lineTo(x,y);
+
+}
+
+ctx.stroke();
+
+}
+
+else if(effect==="smoke"){
+
+for(let i=0;i<13;i++){
+
+let x=(i*113+t*13)%w;
+let y=h*.72-Math.abs(Math.sin(t+i))*h*.45;
+
+ctx.globalAlpha=.12;
+ctx.fillStyle="#c8d2df";
+
+ctx.beginPath();
+ctx.arc(x,y,35,0,Math.PI*2);
+ctx.fill();
+
+}
+
+}
+
+ctx.restore();
+
+}
+
+async function setupAudio(){
+
+const music=document.getElementById("music");
+
+if(!music.src)return null;
+
+if(!audioCtx){
+
+audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+
+musicSource=audioCtx.createMediaElementSource(music);
+
+musicGain=audioCtx.createGain();
+
+streamDest=audioCtx.createMediaStreamDestination();
+
+musicSource.connect(musicGain);
+musicGain.connect(streamDest);
+musicGain.connect(audioCtx.destination);
+
+}
+
+await audioCtx.resume();
+
+musicGain.gain.value=
+Number(document.getElementById("volume").value)/100;
+
+return streamDest.stream;
+
+}
+
+document.getElementById("volume").oninput=()=>{
+if(musicGain){
+musicGain.gain.value=
+Number(document.getElementById("volume").value)/100;
+}
+};
+
+document.getElementById("exportBtn").onclick=async()=>{
+
+if(!video.src)return;
+
+if(!canvas.captureStream||!window.MediaRecorder){
+say("Browser video export support nahi karta.");
 return;
 }
 
-if(!link.startsWith("https://")){
-alert("Valid HTTPS link dalein");
+try{
+
+say("Export Shuru Ho Raha Hai...");
+
+const btn=document.getElementById("exportBtn");
+btn.disabled=true;
+
+video.pause();
+video.currentTime=0;
+
+const canvasStream=canvas.captureStream(30);
+const audioStream=await setupAudio();
+
+const tracks=[...canvasStream.getVideoTracks()];
+
+if(audioStream){
+tracks.push(...audioStream.getAudioTracks());
+}
+
+const out=new MediaStream(tracks);
+
+const mime=[
+"video/webm;codecs=vp9,opus",
+"video/webm;codecs=vp8,opus",
+"video/webm"
+].find(t=>MediaRecorder.isTypeSupported(t));
+
+if(!mime){
+say("WebM support nahi mila.");
+btn.disabled=false;
 return;
 }
 
-data.push({name,category,icon,desc,link});
+const chunks=[];
 
-showItems();
+const recorder=new MediaRecorder(out,{mimeType:mime});
 
-alert("New Item Added!");
+recorder.ondataavailable=e=>{
+if(e.data.size)chunks.push(e.data);
+};
 
-document.getElementById("name").value="";
-document.getElementById("desc").value="";
-document.getElementById("link").value="";
+recorder.onstop=()=>{
+
+const blob=new Blob(chunks,{type:"video/webm"});
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="ANUR-VFX-VIDEO.webm";
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+document.getElementById("music").pause();
+
+say("Video Export Complete!");
+
+btn.disabled=false;
+
+};
+
+recorder.start(250);
+
+if(audioStream){
+const music=document.getElementById("music");
+music.currentTime=0;
+await music.play().catch(()=>{});
 }
 
-showItems();
+video.onended=()=>{
+if(recorder.state==="recording"){
+recorder.stop();
+}
+video.pause();
+};
+
+await video.play();
+
+say("Recording... Video ko poora play hone dein.");
+
+}catch(err){
+
+say("Export Error: "+err.message);
+document.getElementById("exportBtn").disabled=false;
+
+}
+
+};
 
 </script>
-
 </body>
-  </html>
+ </html>
