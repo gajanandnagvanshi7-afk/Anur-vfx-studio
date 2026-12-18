@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANUR VFX STUDIO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#142b49;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#42e0d0}
+button{
+ background:#42a5ff;
+ color:#061323;
+ border:0;
+ padding:11px 15px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.hero{
+ padding:25px 16px;
+ text-align:center;
+}
+.hero h1{font-size:30px}
+.hero p{color:#a8b5c8}
+input,select{
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #344963;
+ background:#142338;
+ color:white;
+ width:100%;
+ margin:6px 0;
+}
+main{padding:15px;max-width:1000px;margin:auto}
+.categories{
+ display:flex;
+ gap:8px;
+ overflow:auto;
+ margin-bottom:20px;
+}
+.categories button{
+ background:#203650;
+ color:white;
+ white-space:nowrap;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:14px;
+}
+.card{
+ background:#17263a;
+ border:1px solid #2c4563;
+ border-radius:14px;
+ padding:13px;
+}
+.icon{
+ background:#203d5b;
+ border-radius:12px;
+ height:90px;
+ display:grid;
+ place-items:center;
+ font-size:40px;
+}
+.card h3{font-size:17px}
+.card p{font-size:13px;color:#b4c1d2}
+.card a{
+ display:block;
+ background:#42a5ff;
+ color:#061323;
+ padding:10px;
+ border-radius:8px;
+ text-align:center;
+ text-decoration:none;
+ font-weight:bold;
+}
+#admin{
+ display:none;
+ background:#17263a;
+ padding:16px;
+ margin-top:25px;
+ border-radius:12px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9aacc2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⚡ ANUR <span>VFX STUDIO</span></div>
+<button onclick="admin()">Admin</button>
+</header>
+
+<section class="hero">
+<h1>Apps, Games & VFX Effects</h1>
+<p>Download your favourite apps, games and VFX resources.</p>
+<input id="search" placeholder="Search Apps, Games, VFX..." oninput="showItems()">
+</section>
+
+<main>
+
+<div class="categories">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Apps')">Apps</button>
+<button onclick="filter('Games')">Games</button>
+<button onclick="filter('VFX')">VFX Effects</button>
+</div>
+
+<h2>🔥 Explore</h2>
+<div class="grid" id="items"></div>
+
+<div id="admin">
+<h2>➕ Add New App</h2>
+
+<input id="name" placeholder="App Name">
+
+<select id="category">
+<option>Apps</option>
+<option>Games</option>
+<option>VFX</option>
+</select>
+
+<input id="icon" placeholder="Emoji Icon">
+<input id="desc" placeholder="Description">
+<input id="link" placeholder="Download URL">
+
+<button onclick="addItem()">Add Item</button>
+</div>
+
+</main>
+
+<footer>
+© 2026 ANUR VFX STUDIO
+</footer>
+
+<script>
+
+let data=[
+{
+name:"Alight Motion",
+category:"Apps",
+icon:"🎬",
+desc:"Video Editing App",
+link:"https://alightmotion.com/"
+},
+{
+name:"Blender",
+category:"Apps",
+icon:"🧊",
+desc:"3D Animation Software",
+link:"https://www.blender.org/download/"
+},
+{
+name:"Scratch",
+category:"Games",
+icon:"🎮",
+desc:"Creative Games",
+link:"https://scratch.mit.edu/"
+},
+{
+name:"VFX Tutorials",
+category:"VFX",
+icon:"✨",
+desc:"Learn Visual Effects",
+link:"https://www.youtube.com/"
+}
+];
+
+let selected="All";
+
+function filter(category){
+selected=category;
+showItems();
+}
+
+function showItems(){
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let result=data.filter(item=>{
+return (selected==="All" || item.category===selected)
+&& item.name.toLowerCase().includes(search);
+});
+
+let html="";
+
+result.forEach(item=>{
+html+=`
+<div class="card">
+<div class="icon">${item.icon}</div>
+<h3>${item.name}</h3>
+<p>${item.desc}</p>
+<a href="${item.link}" target="_blank" rel="noopener">Open / Download</a>
+</div>
+`;
+});
+
+document.getElementById("items").innerHTML=html;
+
+}
+
+function admin(){
+let panel=document.getElementById("admin");
+panel.style.display=panel.style.display==="block"?"none":"block";
+}
+
+function addItem(){
+
+let name=document.getElementById("name").value.trim();
+let category=document.getElementById("category").value;
+let icon=document.getElementById("icon").value.trim()||"✨";
+let desc=document.getElementById("desc").value.trim();
+let link=document.getElementById("link").value.trim();
+
+if(!name || !desc || !link){
+alert("Sabhi zaroori details bharein");
+return;
+}
+
+if(!link.startsWith("https://")){
+alert("Valid HTTPS link dalein");
+return;
+}
+
+data.push({name,category,icon,desc,link});
+
+showItems();
+
+alert("New Item Added!");
+
+document.getElementById("name").value="";
+document.getElementById("desc").value="";
+document.getElementById("link").value="";
+}
+
+showItems();
+
+</script>
+
+</body>
+  </html>
