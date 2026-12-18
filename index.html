@@ -127,7 +127,8 @@ footer{text-align:center;padding:25px;color:#8798ad}
 
 <label>Video Upload</label>
 <input type="file" id="videoFile" accept="video/*">
-
+<button id="musicPlayBtn">▶ Play Music</button>
+<button id="musicPauseBtn" class="alt">⏸ Pause Music</button>
 <button id="playBtn" disabled>▶ Play</button>
 <button id="pauseBtn" class="alt" disabled>Ⅱ Pause</button>
 <button id="resetBtn" class="alt" disabled>↺ Reset</button>
@@ -600,7 +601,27 @@ document.getElementById("exportBtn").disabled=false;
 }
 
 };
+document.getElementById("musicPlayBtn").onclick = async () => {
+    const music = document.getElementById("music");
 
+    if (!music.src) {
+        alert("Pehle music upload karein!");
+        return;
+    }
+
+    try {
+        await setupAudio();
+        await music.play();
+        say("Music Playing!");
+    } catch (error) {
+        say("Music play nahi hua!");
+    }
+};
+
+document.getElementById("musicPauseBtn").onclick = () => {
+    document.getElementById("music").pause();
+    say("Music Paused!");
+};
 </script>
 </body>
  </html>
